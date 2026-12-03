@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday! 🎂</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #ffc3a0);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 25px;
+    padding: 40px 25px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.cake {
+    font-size: 75px;
+    animation: bounce 2s infinite;
+}
+
+h1 {
+    font-size: clamp(32px, 8vw, 48px);
+    margin: 15px 0;
+}
+
+.name {
+    color: #fff4a3;
+}
+
+.message {
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+button {
+    background: white;
+    color: #ff5277;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+#surprise {
+    display: none;
+    margin-top: 20px;
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+.balloon {
+    position: fixed;
+    bottom: -100px;
+    font-size: 35px;
+    animation: float 9s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-120vh) rotate(20deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <div class="cake">🎂</div>
+
+        <h1>Happy Birthday!</h1>
+
+        <h1 class="name" id="personName">Priya ❤️</h1>
+
+        <p class="message">
+            Today is all about celebrating YOU! 🥳
+            May your life be filled with endless happiness,
+            beautiful memories, love and laughter.
+        </p>
+
+        <button onclick="showSurprise()">
+            🎁 Open Your Surprise
+        </button>
+
+        <div id="surprise">
+            💖 You are special, you are loved,
+            and you deserve all the happiness in this world!
+            <br><br>
+            Keep smiling and shining always! ✨
+        </div>
+
+        <br>
+
+        <button onclick="toggleMusic()" id="musicButton">
+            🎵 Play Music
+        </button>
+
+        <div class="footer">
+            Made with ❤️ using Wishora
+        </div>
+
+    </div>
+</div>
+
+<audio id="music" loop>
+    <source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
+    launchBalloons();
+}
+
+function toggleMusic() {
+    const music = document.getElementById("music");
+    const button = document.getElementById("musicButton");
+
+    if (music.paused) {
+        music.play().then(() => {
+            button.innerText = "⏸ Pause Music";
+        }).catch(() => {
+            alert("Please add a birthday.mp3 file to this folder.");
+        });
+    } else {
+        music.pause();
+        button.innerText = "🎵 Play Music";
+    }
+}
+
+function launchBalloons() {
+    const emojis = ["🎈", "🎉", "💖", "✨", "🎊"];
+
+    for (let i = 0; i < 25; i++) {
+        const balloon = document.createElement("div");
+        balloon.className = "balloon";
+        balloon.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        balloon.style.left = Math.random() * 100 + "vw";
+        balloon.style.animationDelay = Math.random() * 3 + "s";
+        document.body.appendChild(balloon);
+
+        setTimeout(() => balloon.remove(), 10000);
+    }
+}
+</script>
+
+</body>
+</html>
