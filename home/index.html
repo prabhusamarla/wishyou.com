@@ -1,10 +1,10 @@
-from pathlib import Path
-
-out = Path("/mnt/data/homepage-index.html")
-html = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta property="og:title" content="Wish You — Make special moments personal">
+  <meta property="og:description" content="Beautiful personalised mini-websites for the people who matter most.">
+  <meta property="og:type" content="website">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7f4ef">
   <meta name="description" content="Wish You creates personalised mini-websites for birthdays, anniversaries, weddings and the people who matter most.">
@@ -13,18 +13,23 @@ html = r'''<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --paper: #f7f4ef;
-      --ink: #242321;
-      --muted: #77736d;
-      --rose: #b86f65;
-      --rose-dark: #92564f;
-      --line: #e8e1d8;
-      --white: #fffdfa;
-      --serif: "Playfair Display", Georgia, serif;
-      --sans: "DM Sans", Arial, sans-serif;
-      --shadow: 0 18px 55px rgba(48, 37, 30, .10);
-    }
+:root {
+  --paper: #fff8f3;
+  --ink: #302522;
+  --muted: #81716c;
+  --rose: #e78378;
+  --rose-dark: #c75f59;
+  --line: #f0dfd7;
+  --white: #fffdfb;
+
+  --peach: #f8d5c5;
+  --blush: #f5e0df;
+  --coral: #ed8176;
+
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+  --shadow: 0 18px 55px rgba(100, 55, 40, .10);
+}
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
@@ -41,13 +46,13 @@ html = r'''<!DOCTYPE html>
     .button:hover { transform: translateY(-2px); background: var(--rose-dark); border-color: var(--rose-dark); }
     .button.light { background: transparent; color: var(--ink); border-color: #cfc6bc; }
     .button.light:hover { background: white; border-color: white; }
-    .hero { padding: 72px 0 78px; overflow: hidden; }
+    .hero { padding: 55px 0 35px; overflow: hidden; }
     .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 64px; }
     .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--rose-dark); font-size: 10px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; }
     .eyebrow:before { content: ""; width: 25px; height: 1px; background: var(--rose); }
     h1, h2, h3, p { margin-top: 0; }
     h1 { max-width: 620px; margin: 20px 0 20px; font: 600 clamp(46px, 5.4vw, 72px)/1.08 var(--serif); letter-spacing: -2.1px; }
-    h1 em { color: var(--rose); font-weight: 500; }
+    h1 span { color: var(--rose); font-weight: 500; }
     .hero-copy { max-width: 480px; color: var(--muted); font-size: 15px; line-height: 1.85; }
     .hero-actions { display: flex; align-items: center; gap: 20px; margin-top: 30px; flex-wrap: wrap; }
     .text-link { font-size: 13px; font-weight: 700; border-bottom: 1px solid #c9b7aa; padding-bottom: 4px; }
@@ -62,7 +67,7 @@ html = r'''<!DOCTYPE html>
     .floating-note strong { display: block; font: 600 21px/1.25 var(--serif); }
     .floating-note span { display: block; color: var(--muted); font-size: 10px; margin-top: 8px; }
     .round-stamp { position: absolute; right: 0; top: 35px; width: 104px; height: 104px; display: grid; place-items: center; border-radius: 50%; background: #e7d2c8; color: #654c44; text-align: center; transform: rotate(9deg); font: 600 13px/1.35 var(--serif); }
-    .section { padding: 86px 0; }
+    .section { padding: 55px 0; }
     .section-head { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 34px; }
     .section-head h2 { margin: 12px 0 0; font: 600 clamp(34px, 4vw, 48px)/1.12 var(--serif); letter-spacing: -1px; }
     .section-head p { max-width: 340px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
@@ -86,14 +91,6 @@ html = r'''<!DOCTYPE html>
     .step-num { color: var(--rose); font: 600 18px var(--serif); }
     .step h3 { margin: 0 0 6px; font: 600 21px var(--serif); }
     .step p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
-    .showcase { padding: 90px 0; }
-    .showcase-card { display: grid; grid-template-columns: 1fr 1fr; min-height: 390px; background: #292724; color: white; overflow: hidden; border-radius: 6px; }
-    .showcase-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 54px; }
-    .showcase-copy .eyebrow { color: #d5a39a; }
-    .showcase-copy h2 { margin: 18px 0 14px; font: 600 clamp(34px,4vw,48px)/1.1 var(--serif); }
-    .showcase-copy p { max-width: 390px; color: #c6c0b9; font-size: 13px; line-height: 1.85; }
-    .showcase-photo { min-height: 390px; }
-    .showcase-photo img { object-position: center; }
     .final-cta { text-align: center; padding: 90px 20px 100px; }
     .final-cta h2 { max-width: 680px; margin: 14px auto 16px; font: 600 clamp(38px,5vw,58px)/1.1 var(--serif); letter-spacing: -1.4px; }
     .final-cta p { max-width: 470px; margin: 0 auto 27px; color: var(--muted); font-size: 14px; line-height: 1.8; }
@@ -119,7 +116,7 @@ html = r'''<!DOCTYPE html>
       .brand { font-size: 27px; }
       .navlinks { display: none; }
       .nav .button { padding: 11px 15px; font-size: 11px; }
-      .hero { padding: 49px 0 58px; }
+      .hero { padding: 40px 0 30px; }
       .hero-grid { grid-template-columns: 1fr; gap: 38px; }
       h1 { font-size: clamp(46px, 13vw, 62px); letter-spacing: -1.6px; margin-top: 16px; }
       .hero-copy { font-size: 14px; }
@@ -154,11 +151,6 @@ html = r'''<!DOCTYPE html>
   <header class="topbar">
     <div class="wrap nav">
       <a class="brand" href="/" aria-label="Wish You home">wish you<span>.</span></a>
-      <nav class="navlinks" aria-label="Main navigation">
-        <a href="#experiences">Experiences</a>
-        <a href="#how-it-works">How it works</a>
-        <a href="#about">About</a>
-      </nav>
       <a class="button" href="https://wa.me/919618322654?text=Hi%20Wish%20You!%20I%27d%20like%20to%20create%20a%20personalised%20experience." target="_blank" rel="noopener">Let's create yours <span aria-hidden="true">↗</span></a>
     </div>
   </header>
@@ -168,14 +160,9 @@ html = r'''<!DOCTYPE html>
       <div class="wrap hero-grid">
         <div>
           <span class="eyebrow">Little websites. Big feelings.</span>
-          <h1>Your feelings,<br>their special moment,<br><em>one beautiful link.</em></h1>
+          <h1>Your feelings,<br>their special moment,<br><span>one beautiful link.</span></h1>
           <p class="hero-copy">Turn a birthday, anniversary or once-in-a-lifetime moment into a personalised website made just for someone special. Thoughtful details, favourite photos and a little surprise — all in one link.</p>
-          <div class="hero-actions">
-            <a class="button" href="#experiences">Explore experiences <span aria-hidden="true">→</span></a>
-            <a class="text-link" href="#how-it-works">How it works</a>
-          </div>
-          <div class="hero-note"><span class="tiny-stars">✳ ✳ ✳</span> Made personal, shared in a moment.</div>
-        </div>
+		</div>
         <div class="hero-visual" aria-label="A warm celebration scene">
           <div class="hero-photo">
             <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=85" alt="A joyful celebration with balloons and decorations">
@@ -237,20 +224,6 @@ html = r'''<!DOCTYPE html>
       </div>
     </section>
 
-    <section class="showcase" id="about">
-      <div class="wrap">
-        <div class="showcase-card">
-          <div class="showcase-copy">
-            <span class="eyebrow">Not just another greeting</span>
-            <h2>A little corner<br>of the internet,<br>made just for them.</h2>
-            <p>Photos that bring back memories. Words you want them to hear. A surprise they won't expect. We bring it together in a mini-website they can open, explore and remember.</p>
-            <a class="button light" href="https://wa.me/919618322654?text=Hi%20Wish%20You!%20I%20have%20an%20idea%20for%20a%20personalised%20website." target="_blank" rel="noopener">Let's make it personal <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="showcase-photo"><img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1100&q=85" alt="Friends celebrating a meaningful moment together"></div>
-        </div>
-      </div>
-    </section>
-
     <section class="final-cta">
       <span class="eyebrow">Your moment starts here</span>
       <h2>Someone special deserves something personal.</h2>
@@ -259,19 +232,26 @@ html = r'''<!DOCTYPE html>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap footer-inner">
-      <div><a class="brand" href="/">wish you<span>.</span></a><p>Your feelings, their special moment, one beautiful link.</p></div>
-      <div class="footer-links">
-        <a href="#experiences">Experiences</a>
-        <a href="mailto:wishyou@gmail.com">Email us</a>
-        <a href="https://wa.me/919618322654" target="_blank" rel="noopener">WhatsApp</a>
-      </div>
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <a class="brand" href="/">wish you<span>.</span></a>
+      <p>Your feelings, their special moment, one beautiful link.</p>
     </div>
-  </footer>
+
+    <div class="footer-links">
+      <a href="#experiences">Experiences</a>
+      <a href="mailto:wishyou@gmail.com">Email us</a>
+      <a href="https://wa.me/919618322654">WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="wrap" style="text-align:center; margin-top:28px; padding-top:18px; border-top:1px solid #45423e;">
+    <p style="margin:0; color:#aaa49d; font-size:11px;">
+      © 2026 Wish You. Created with care by Prabhu Kumar.
+    </p>
+  </div>
+</footer>
   <div class="mobile-cta"><a class="button" href="https://wa.me/919618322654?text=Hi%20Wish%20You!%20I%27d%20like%20to%20create%20a%20personalised%20experience." target="_blank" rel="noopener">Create your experience <span aria-hidden="true">↗</span></a></div>
 </body>
 </html>
-'''
-out.write_text(html, encoding="utf-8")
-print(f"Created {out} ({out.stat().st_size:,} bytes)")
